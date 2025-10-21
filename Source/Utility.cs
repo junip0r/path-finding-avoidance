@@ -10,7 +10,7 @@ public class Utility
 {
     // A hook allowing mods to add additional pawn types
     // to be treated the same way as colonists.
-    public static bool ShouldAlsoTreatAsColonist( Pawn pawn )
+    public static bool ShouldAlsoTreatAsColonist(Pawn pawn)
     {
         return false;
     }
@@ -20,13 +20,13 @@ public class Utility
     private static BPCOnAlertDelegate bpcOnAlertDelegate = InitBPCOnAlertDelegate();
     private static BPCOnAlertDelegate InitBPCOnAlertDelegate()
     {
-        Type type = AccessTools.TypeByName( "BetterPawnControl.AlertManager" );
-        if( type == null )
+        Type type = AccessTools.TypeByName("BetterPawnControl.AlertManager");
+        if (type == null)
             return null;
-        MethodInfo method = AccessTools.PropertyGetter( type, "OnAlert" );
-        if( method == null )
+        MethodInfo method = AccessTools.PropertyGetter(type, "OnAlert");
+        if (method == null)
             return null;
-        return AccessTools.MethodDelegate< BPCOnAlertDelegate >( method );
+        return AccessTools.MethodDelegate<BPCOnAlertDelegate>(method);
     }
 
     public static bool IsBPCOnAlert()

@@ -11,7 +11,7 @@ namespace PathfindingAvoidance;
 public class DoorCostSource : PathCostSourceBase
 {
     public DoorCostSource(Map map)
-        : base( map )
+        : base(map)
     {
     }
 
@@ -26,12 +26,12 @@ public class DoorCostSource : PathCostSourceBase
         Trace.Log("Updating all cells for DoorCostSource, map: " + map);
         costGrid.Clear();
         CellIndices cellIndices = map.cellIndices;
-        foreach( Building_Door door in map.listerBuildings.AllBuildingsColonistOfClass< Building_Door >())
+        foreach (Building_Door door in map.listerBuildings.AllBuildingsColonistOfClass<Building_Door>())
         {
-            ushort doorCost = GetDoorCost( door );
-            if( doorCost > 0 )
-                foreach( IntVec3 pos in door.OccupiedRect().Cells )
-                    costGrid[ cellIndices.CellToIndex( pos ) ] = doorCost;
+            ushort doorCost = GetDoorCost(door);
+            if (doorCost > 0)
+                foreach (IntVec3 pos in door.OccupiedRect().Cells)
+                    costGrid[cellIndices.CellToIndex(pos)] = doorCost;
         }
     }
 
@@ -40,25 +40,25 @@ public class DoorCostSource : PathCostSourceBase
         Trace.Log("Updating " + cellDeltas.Count + "+" + extraChangedCells.Count + " cells for DoorCostSource, map: " + map);
         CellIndices cellIndices = map.cellIndices;
         Building[] buildingArray = map.edificeGrid.InnerArray;
-        foreach( IntVec3 cellDelta in cellDeltas )
+        foreach (IntVec3 cellDelta in cellDeltas)
         {
-            int num = cellIndices.CellToIndex( cellDelta );
-            if( buildingArray[ num ] is Building_Door door )
-                costGrid[ num ] = GetDoorCost( door );
+            int num = cellIndices.CellToIndex(cellDelta);
+            if (buildingArray[num] is Building_Door door)
+                costGrid[num] = GetDoorCost(door);
             else
-                costGrid[ num ] = 0;
+                costGrid[num] = 0;
         }
         return false;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private static ushort GetDoorCost( Building_Door door )
+    private static ushort GetDoorCost(Building_Door door)
     {
-        return DoorPriorityInfo.GetNoCreate( door ).DoorPriority switch
+        return DoorPriorityInfo.GetNoCreate(door).DoorPriority switch
         {
             DoorPriority.Normal => 0,
-            DoorPriority.Side => (ushort) PathfindingAvoidanceMod.settings.sideDoorCost,
-            DoorPriority.Emergency => (ushort) PathfindingAvoidanceMod.settings.emergencyDoorCost,
+            DoorPriority.Side => (ushort)PathfindingAvoidanceMod.settings.sideDoorCost,
+            DoorPriority.Emergency => (ushort)PathfindingAvoidanceMod.settings.emergencyDoorCost,
             _ => throw new ArgumentOutOfRangeException()
         };
     }
